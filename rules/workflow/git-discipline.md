@@ -1,5 +1,5 @@
 ---
-description: The branch model is read from the repo's config, never assumed; fetch before starting on a shared branch and before every rebase; commits stay local until the pull request is openable, then the push and the PR need no go, and an open PR's branch is never rewritten; rewrites gated by branch kind; on GitHub, PRs that build on each other are linked into a stack when opened and merge from the top; a merged branch is deleted in the same step; docs-only diffs skip the PR
+description: The branch model is read from the repo's config, never assumed; fetch before starting on a shared branch and before every rebase; commits stay local until the pull request is openable, then the push, the PR and the merge of a human-approved PR need no go, and an open PR's branch is never rewritten; rewrites gated by branch kind; on GitHub, PRs that build on each other are linked into a stack when opened and merge from the top; a merged branch is deleted in the same step; docs-only diffs skip the PR
 ---
 
 # Git discipline
@@ -33,17 +33,17 @@ pull request with a clean history:
 - **No go is needed for a commit, a push of a topic branch or opening its pull request** once
   those conditions hold. A code-bearing push of a shared branch outside a pull request — a local
   merge in a repo with no PR route — meets the same conditions first, the review included, since
-  no pull request follows it.
-- **Still on the owner's word:** merging a pull request, a release, and the answer to a received
-  review, which goes through `respond-to-pr-review`: the owner reads the replies before anything
-  is posted.
+  no pull request follows it. Merging a pull request a human has approved at its current head
+  needs no go either; in a stack, so must every pull request the merge carries.
+- **Still on the owner's word:** a release, and the answer to a received review, which goes
+  through `respond-to-pr-review`: the owner reads the replies before anything is posted.
 
-This is the default. An owner who wants a go before a push or a pull request says so in their own
-instructions, and those govern.
+This is the default. An owner who wants a go before a push, a pull request or a merge says so in
+their own instructions, and those govern.
 
 **Why (owner decision):** a go before every push made the owner the gate for a step whose only
 reader is the pull request's reviewer. The diff is read in the pull request, so the conditions for
-opening one carry the weight the go used to.
+opening one carry the weight the go used to; for a merge, the approval does.
 
 ## Fetch before starting on a shared branch, and before every rebase
 
