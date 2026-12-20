@@ -38,7 +38,7 @@ is refreshed.
 | `visionos` | opt-in | RealityKit — RealityView lifecycle, entities, attachments, Reality Composer Pro projects |
 | `xcode` | opt-in | Toolchain and project — the Xcode MCP, SPM, build configurations, schemes, test destinations, run verification |
 | `android` | opt-in | Kotlin — code style, Compose, Room, testing |
-| `web` | opt-in | Playwright |
+| `web` | opt-in | Playwright, colour scheme |
 | `database` | opt-in | Schema and transaction rules independent of the ORM |
 
 Each file's title states its rule; browse `rules/<category>/` for the catalog.
