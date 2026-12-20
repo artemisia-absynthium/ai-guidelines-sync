@@ -97,6 +97,13 @@ it matches everything *and* disappears at the next compaction.
 
 Write the rule in the same style as existing files in the repo: direct, imperative, code examples where they clarify rather than pad.
 
+**A changed rule states the rule, not the change.** The text reads as if it had always said this:
+what to do, and why. It is never written as the negation of its previous wording ("no longer…",
+"never the old way", a comment on what the helper used to pick) and never as a history of how it
+got here. The reason a rule exists stays with the rule; its previous wording and the story of the
+edit belong to the commit message. Check this on every edit of an existing rule, in prose and in
+code comments alike, before showing the diff.
+
 ## Step 3 — Anonymize
 
 Before proceeding, scan the content written in Step 2 for domain-specific references and replace them with generic equivalents. This applies to:

@@ -1,5 +1,5 @@
 ---
-description: Run every platform the target supports, resolve each destination from the machine instead of hardcoding a device or an OS (a store screenshot slot is a pixel size, never a device), and read the run's terminal verdict without truncating the stream
+description: Run every platform the target supports, resolve each destination from the machine instead of hardcoding a device or an OS (a store screenshot slot is a pixel size, never a device), show a UI change on one iPad per screen size, and read the run's terminal verdict without truncating the stream
 ---
 
 # Test Destinations and Platform Coverage
@@ -65,12 +65,16 @@ ambiguous:
 SDK=$(xcrun --sdk iphonesimulator --show-sdk-version)          # e.g. 26.5
 RUNTIME="com.apple.CoreSimulator.SimRuntime.iOS-${SDK//./-}"   # …SimRuntime.iOS-26-5
 
-# newest plain iPhone on that runtime; falls back to any iPhone if only Pro variants ship
-device() { xcrun simctl list devices available -j | jq -r --arg r "$RUNTIME" --arg p "$1" '
-  (.devices[$r] // []) as $all
-  | (($all | map(select(.name | test("^" + $p + " [0-9]+$")))) as $plain
-     | if ($plain | length) > 0 then $plain else ($all | map(select(.name | startswith($p)))) end)
-  | sort_by(.name | capture("(?<n>[0-9]+)").n | tonumber) | last | .udid'; }
+# the newest generation of that family on the runtime (the major number of the model identifier),
+# and the first of its models by name
+device() { jq -rn --arg r "$RUNTIME" --arg p "$1" \
+    --slurpfile d <(xcrun simctl list devices available -j) \
+    --slurpfile t <(xcrun simctl list devicetypes -j) '
+  ($t[0].devicetypes
+   | map({key: .identifier, value: ((.modelIdentifier // "") | capture("(?<n>[0-9]+),").n | tonumber)})
+   | from_entries) as $generation
+  | [($d[0].devices[$r] // [])[] | select(.name | startswith($p)) | . + {n: $generation[.deviceTypeIdentifier]}]
+  | (map(.n) | max) as $newest | map(select(.n == $newest)) | sort_by(.name) | first | .udid'; }
 
 xcodebuild test -scheme MyApp -destination "id=$(device iPhone)"
 xcodebuild test -scheme MyApp -destination "id=$(device iPad)"
@@ -79,6 +83,30 @@ xcodebuild test -scheme MyApp -destination 'platform=macOS,arch=arm64'
 
 Use `--sdk watchsimulator` / `appletvsimulator` / `xrsimulator`, with the matching
 `SimRuntime.watchOS-` / `tvOS-` / `xrOS-` prefix, for the other simulator platforms.
+
+The generation comes from the model identifier because a device's name does not carry it on every
+family: an iPad's name holds a chip and sometimes a screen size, and the base model of a phone
+generation can ship after its other models.
+
+### iPad: the screen size decides, when the work has one
+
+iPads of one generation differ in screen size, and a layout is specific to its size. When the work
+names a screen size (a store screenshot slot, a layout reported on one size, a size class under
+test), the destination is the iPad whose screen has that size, found the way a store screenshot
+slot's device is found: by the pixel size of the simulator's own screen, never by its name. With no
+size at stake, `device iPad` is the destination.
+
+## Showing a UI change: one iPad per screen size
+
+A UI change shown for review (screenshots in a pull request, a visual check handed to the owner),
+in an app that runs on iPad, is captured on one iPad per distinct screen size the selected runtime's
+current iPads have, in both orientations where the app supports both. Which sizes exist is read
+from the simulators' own screens at capture time.
+
+Rationale: one iPad is a sample of one. Column widths, the room a sidebar leaves and where a
+compact layout takes over all change with the screen, so a change that fits the size it was
+checked on can clip or leave dead space on the others, and the reviewer cannot see that from a
+single capture.
 
 ## Store screenshots: a slot is a pixel size, never a device
 
