@@ -36,7 +36,7 @@ is refreshed.
 | `ios` | opt-in | iOS-only surfaces |
 | `mac` | opt-in | macOS-only affordances — menus, shortcuts, windows |
 | `visionos` | opt-in | RealityKit — RealityView lifecycle, entities, attachments, Reality Composer Pro projects |
-| `xcode` | opt-in | Toolchain and project — the Xcode MCP, SPM, build configurations, schemes, test destinations, run verification |
+| `xcode` | opt-in | Toolchain and project — the Xcode MCP, SPM, build configurations, schemes, test destinations, run verification, App Store Connect |
 | `android` | opt-in | Kotlin — code style, Compose, Room, testing |
 | `web` | opt-in | Playwright, colour scheme |
 | `database` | opt-in | Schema and transaction rules independent of the ORM |
