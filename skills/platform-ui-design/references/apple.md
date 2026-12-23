@@ -24,6 +24,8 @@ xcrun agent skills export ~/.agents/skills
   presentation). Read it before naming a mechanism: it supersedes recall.
 - `swiftui-specialist` — best practices and performance.
 - `uikit-app-modernization` — for UIKit surfaces.
+- `app-resizability` — finds what breaks when the app is resized while it runs: iPhone Duo, resizable
+  windows. Apple says it finds most issues, not all.
 - `device-interaction` — drives a simulator for step 9 (taps, screenshots, the UI hierarchy).
 
 ## What the designer most often needs
@@ -39,10 +41,14 @@ xcrun agent skills export ~/.agents/skills
   offsets.
 - **Toolbar placements carry meaning.** The trailing edge holds items that must stay available;
   the status placement is informational only and holds no actions; one prominent action per bar.
+- **iPhone Duo has two screens and moves the bars.** Open, an app built with the iOS 27.1 SDK or later
+  fills the inner screen and its toolbars and tab bars stand vertically. A design for iPhone shows the
+  folded and the open layout, and what happens to a sheet or a selection when the device is folded.
 - **Mac apps are native, not phone apps on a desktop:** menus, keyboard shortcuts, windows.
 
 ## Verify (step 9)
 
 - iOS and iPadOS: the preview, or a simulator screenshot at the target device and orientation.
+- iPhone Duo: the simulator, folded and open, and once through the fold with the app running.
 - visionOS: a simulator screenshot; previews may not render through tooling.
 - A preview renders on the canvas's own device; when the size matters, use the simulator.

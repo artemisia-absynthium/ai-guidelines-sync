@@ -57,6 +57,11 @@ Target multiple form factors from a single view. Use `NavigationSplitView`, size
 and `@Environment(\.horizontalSizeClass)`. Where platforms genuinely differ, express it in
 adaptive container views — not duplicated screens.
 
+Take a layout's size from its container (`GeometryReader`, `onGeometryChange`), never from the screen,
+and never decide a layout from the device's orientation. On a device that folds, and in a resizable
+window, the app's size changes while it runs and matches neither: a size read once at launch is wrong
+after the first fold.
+
 ## State ownership
 
 Views own ephemeral UI state. Persistent or shared state lives in `@Observable @MainActor`

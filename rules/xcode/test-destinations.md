@@ -1,5 +1,5 @@
 ---
-description: Run every platform the target supports, resolve each destination from the machine instead of hardcoding a device or an OS (a store screenshot slot is a pixel size, never a device), show a UI change on one iPad per screen size, and read the run's terminal verdict without truncating the stream
+description: Run every platform the target supports, resolve each destination from the machine instead of hardcoding a device or an OS (a store screenshot slot is a pixel size, never a device), show a UI change on one iPad per screen size and on both screens of iPhone Duo, and read the run's terminal verdict without truncating the stream
 ---
 
 # Test Destinations and Platform Coverage
@@ -96,12 +96,31 @@ test), the destination is the iPad whose screen has that size, found the way a s
 slot's device is found: by the pixel size of the simulator's own screen, never by its name. With no
 size at stake, `device iPad` is the destination.
 
-## Showing a UI change: one iPad per screen size
+### iPhone Duo: two screens, and the hinge is part of the destination
+
+iPhone Duo has an outer screen, used folded, and a larger inner one, used open. One simulator covers
+both, so naming the device is half a destination: the run also names the hinge's state. An iPhone app
+whose layout is under test is checked in each of these:
+
+- **folded and open**, in both orientations where the app supports both;
+- **half open**, with the hinge at an angle;
+- **the change between them, with the app running**: open a sheet, scroll, type, then fold or unfold.
+  The app is resized in the middle of whatever it was doing, and a run that launches in each state
+  never exercises that.
+
+The SDK decides what the device shows: only an app built with the iOS 27.1 SDK or later fills the
+inner screen, with its toolbars and tab bars vertical. A build with an older SDK says nothing about
+the layout the next one will have.
+
+## Showing a UI change: one iPad per screen size, both screens of iPhone Duo
 
 A UI change shown for review (screenshots in a pull request, a visual check handed to the owner),
 in an app that runs on iPad, is captured on one iPad per distinct screen size the selected runtime's
 current iPads have, in both orientations where the app supports both. Which sizes exist is read
 from the simulators' own screens at capture time.
+
+A UI change in an app that runs on iPhone is captured on iPhone Duo too, folded and open, beside the
+other iPhone sizes.
 
 Rationale: one iPad is a sample of one. Column widths, the room a sidebar leaves and where a
 compact layout takes over all change with the screen, so a change that fits the size it was
