@@ -1,5 +1,5 @@
 ---
-description: No commit introduces a warning or a lint violation in the code it touches; pre-existing warnings elsewhere are reported, never swept; a suppression carries the reason the fix would be worse
+description: No commit introduces a warning, a lint violation or a runtime error in the code it touches; the running app's console is read before a change is done; pre-existing warnings elsewhere are reported, never swept; a suppression carries the reason the fix would be worse
 ---
 
 # Warning Discipline
@@ -18,6 +18,22 @@ instruction file.
   left where they are; fixing them is a change of its own, when the owner asks for it.
 - **After a toolchain upgrade**, new compiler or linter diagnostics in touched code are treated
   as bugs.
+
+## Zero runtime errors in the flows a change touches
+
+A clean build says nothing about what the program reports while it runs. Before a change is done,
+the program is run through the flows it touches, and the console and any runtime diagnostics the
+tooling collects are read.
+
+- **An error or warning the program's own code causes is fixed before the commit**, like a compiler
+  warning: cause named, remedy prescribed, effect verified.
+- **One caused elsewhere** (the platform, a dependency) is left alone, and named once with the
+  evidence that it is not ours. The message's wording is not that evidence: its source is.
+- **One that was there before the change** is reported once and left where it is.
+- "The tests pass" does not cover it: a test run can log errors and still be green.
+
+Rationale: a runtime error is often the only sign of a defect that shows later, on another device or
+under load. Nobody sees it in a diff, so a check that stops at the build leaves it for the owner to find.
 
 ## Suppression
 
