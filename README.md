@@ -55,6 +55,7 @@ Each file's title states its rule; browse `rules/<category>/` for the catalog.
 | `planning-discipline` | Four questions before any design, type-level design, invariant-first planning — for changes that do not fit in one sentence |
 | `platform-ui-design` | Designs a UI surface as a designer and a developer would: options grounded in the platform's current guideline, annotated with what each costs, chosen by you, rendered before you judge |
 | `readme-drafting` | Writes a README as the maintainer addressing its reader — consumer of a library, contributor to an application — and nothing the reader does not act on |
+| `store-listing-copy` | Writes the store texts the public reads — What's New, description, promotional text, tester notes — as the app's marketer, never as a changelog |
 | `legal-drafting` | Writes a privacy policy, terms or a store data disclosure as counsel would: only the statements an obligation requires, each one defensible |
 | `lift-to-shared-rules` | Generalises a pattern from your project and proposes it here |
 
