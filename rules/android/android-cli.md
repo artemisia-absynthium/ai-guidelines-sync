@@ -29,8 +29,21 @@ What it covered when this rule was written (version 1.1, from its own help):
 - **Rendered UI.** A screen changed in code is rendered with `android preview render` before it is
   reported, when the project has previews for it: a green build does not show a layout.
 - **IDE inspections.** `android studio analyze-file` asks the running IDE for what the compiler and
-  lint do not report. `android studio check` says whether an instance is running and which projects
-  it has ready; with none, say so and do not open the IDE unasked.
+  lint do not report. Every source file a change touched goes through it before the commit, and a
+  WARNING or ERROR it reports is treated as a compiler warning is (`workflow/warnings.md`); a brief
+  to an agent that writes code carries this step. `android studio check` says whether an instance
+  is running and which projects it has ready; with none, open the IDE on the project and wait until
+  `check` reports it ready. Two measured behaviours of `analyze-file` (version 1.1):
+  - The first call after a file changed on disk can read the IDE's old copy, and so can a second
+    one fired at once. After an edit: call it, wait a few seconds, call it again, and check that the
+    reported line holds what the message names.
+  - It prints each kind of message once per file. A file is inspected again after each fix until
+    it comes back clean, and a count across files understates repeats.
+  A WARNING that is a false positive is suppressed on its statement, with its reason
+  (`workflow/warnings.md`), by the inspection's own name. The name is the file name under
+  `inspectionDescriptions` in the IDE's plugin archives (the Kotlin plugin's names often differ from
+  the Java ones), and it is confirmed by the warning going away. An INFO is a suggestion and is
+  never suppressed.
 - **Not covered** stays where it was: log reading, shell commands on the device, package queries
   (`adb logcat`, `adb shell …`). Say which tool was used when it matters to the result.
 - An `android` command that errors while its backend is there is diagnosed, not bypassed
