@@ -28,7 +28,7 @@ Text("\(items.count) items")
     .lineLimit(1)
     .minimumScaleFactor(0.7)
 
-// ✅ "0 kB", from the format style
+// ✅ "0 bytes", from the format style
 Text(byteCount.formatted(.byteCount(style: .file, spellsOutZero: false)))
 
 // ❌
